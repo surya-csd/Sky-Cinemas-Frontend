@@ -1,0 +1,12 @@
+.filters {
+  display: grid;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-4) 0;
+}
+
+@media (--tablet-up) {
+  .filters {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+}
+

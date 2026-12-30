@@ -1,0 +1,19 @@
+{
+ "ResponseCode": 0,
+ "ExtendedResponseCode": 0,
+ "ErrorDescription": null,
+ "Tickets": [
+  {
+   "TicketTypeCode": "0025",
+   "AreaCategoryCode": "0000000001",
+   "Description": "VIP",
+   "PriceInCents": 1000
+  },
+  {
+   "TicketTypeCode": "0026",
+   "AreaCategoryCode": "0000000001",
+   "Description": "VIP CREDIT CARD",
+   "PriceInCents": 1000
+  }
+ ]
+}

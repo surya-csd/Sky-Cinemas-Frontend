@@ -1,0 +1,4 @@
+/* Responsive breakpoints. Use as @media (--tablet-up). */
+@custom-media --tablet-up (min-width: 48rem);
+@custom-media --desktop-up (min-width: 68rem);
+@custom-media --wide-up (min-width: 91rem);

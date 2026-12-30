@@ -1,0 +1,120 @@
+.card {
+  text-align: center;
+}
+
+.tick {
+  margin-bottom: var(--space-3);
+  color: var(--color-success);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.ticket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.reference {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+}
+
+.reference strong {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+}
+
+.facts {
+  display: flex;
+  gap: var(--space-7);
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+}
+
+.qr {
+  margin: 0 auto;
+  padding: var(--space-4);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-accent);
+  font-size: var(--font-size-2xs);
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* Alignment: the reference label and code share one baseline; the ticket is one column on phones and
+   details-plus-QR on wider screens; the two buttons are the same size. */
+.reference {
+  align-items: baseline;
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.qr {
+  width: min(100%, 11rem);
+}
+
+.facts {
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 36rem);
+  margin-inline: auto;
+}
+
+.actions > * {
+  min-height: 3rem;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+@media (--tablet-up) {
+  .ticket {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .qr {
+    margin: 0;
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,395 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  min-height: 32rem;
+  padding: var(--space-6) var(--container-gutter) calc(var(--space-8) + var(--space-6));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster {
+  filter: blur(12px) saturate(1.2);
+  opacity: 0.9;
+  transform: scale(1.08);
+}
+
+.keyArt {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 0;
+  display: none;
+  width: min(46%, 38rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  mask-image: var(--mask-fade-left);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gradient-hero-shade), var(--gradient-hero-floor);
+}
+
+.caption {
+  position: relative;
+  z-index: 1;
+  max-width: 36rem;
+}
+
+.badges {
+  margin: 0 0 var(--space-3);
+}
+
+.title {
+  display: -webkit-box;
+  /* Two lines at most, and always two lines of height, so the hero never resizes with the title. */
+  height: calc(2 * 1.1em);
+  margin-bottom: var(--space-3);
+  overflow: hidden;
+  font-family: var(--font-title);
+  font-size: var(--font-size-hero-title);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-shadow: var(--text-shadow-hero);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.facts {
+  min-height: 1.75rem;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.synopsis {
+  min-height: calc(3 * 1.5em);
+  line-height: 1.5;
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.link {
+  align-self: center;
+}
+
+.picker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: var(--space-2);
+}
+
+.thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 8rem;
+  height: 4.75rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard);
+}
+
+.thumb:hover {
+  transform: translateY(-2px);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.thumb span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  overflow: hidden;
+  background: var(--gradient-caption);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrowBtn {
+  flex-shrink: 0;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+}
+
+.language {
+  min-height: 1.5em;
+  margin-bottom: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.active {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-gold);
+}
+
+@media (--desktop-up) {
+  .keyArt {
+    display: block;
+  }
+
+  .picker {
+    position: absolute;
+    inset-inline-end: var(--container-gutter);
+    bottom: calc(var(--space-7) + var(--space-5));
+  }
+}
+
+@media (--tablet-up) {
+  .hero {
+    height: 37rem;
+  }
+}
+
+:global([dir='rtl']) .keyArt {
+  mask-image: var(--mask-fade-right);
+}
+
+/*
+ * Banner hero, as in the approved design: the Admin Panel banner runs edge to edge, the film details sit on the left over a
+ * dark fade, and the slide picker (thumbnails with titles) sits bottom right. The frame has the banner's own 1155x550 ratio,
+ * so nothing is cropped (no heads cut off, no lost title lines) and the height is the same for every slide. Above 90rem the
+ * artwork stops growing and fades into the stage instead of being stretched.
+ */
+.bannerHero {
+  --hero-edge: max(var(--container-gutter), calc((100% - var(--container-wide)) / 2 + var(--container-gutter)));
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background: var(--gradient-poster-hero);
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+
+.bannerHero::after {
+  display: none;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.bannerImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1155 / 550;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.bannerCaption {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-4) var(--container-gutter) 0;
+}
+
+.bannerCaption:has(> div:empty) {
+  display: none;
+}
+
+.bannerCaption .title {
+  height: auto;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-hero-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0;
+  /* Room for the descenders (g, y): the title is clamped with overflow hidden, which would otherwise shave them off. */
+  line-height: 1.22;
+  padding-bottom: 0.08em;
+  text-transform: none;
+}
+
+.bannerCaption .facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.bannerCaption .language {
+  color: var(--color-text);
+}
+
+.bannerCaption .synopsis {
+  max-width: 32rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+
+.tagGold,
+.tagLine,
+.ratingPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.tagGold,
+.ratingPill {
+  color: var(--color-on-primary);
+  background: var(--color-accent);
+}
+
+.tagLine {
+  color: var(--color-accent);
+  border: 1px solid var(--color-border-gold);
+}
+
+.frame .picker {
+  padding: var(--space-3) var(--container-gutter) var(--space-4);
+}
+
+/* Centred with auto margins, not justify-content: a row that overflows then starts at its first poster instead of cutting it off. */
+.frame .picker > :first-child {
+  margin-inline-start: auto;
+}
+
+.frame .picker > :last-child {
+  margin-inline-end: auto;
+}
+
+@media (--tablet-up) {
+  /* The whole banner is shown, so the title baked into the artwork is never cut. Only on very wide screens, where it would get too tall, is the bottom cropped. */
+  .frame {
+    aspect-ratio: 1155 / 550;
+    max-height: 50rem;
+  }
+
+  .bannerImage {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-banner-scrim);
+    pointer-events: none;
+  }
+
+  .bannerCaption {
+    position: absolute;
+    inset-inline-start: var(--hero-edge);
+    bottom: 18%;
+    z-index: 2;
+    width: min(48%, 34rem);
+    padding: 0;
+  }
+
+  .frame .picker {
+    position: absolute;
+    inset-inline-end: var(--hero-edge);
+    bottom: 18%;
+    z-index: 2;
+    max-width: 62%;
+    padding: 0;
+  }
+}
+
+:global([dir='rtl']) .frame::after {
+  background: var(--gradient-banner-scrim-rtl);
+}
+
+/* Film-poster fallback (no banners uploaded): crisp key art on a rich gradient, never a blurred, stretched poster. */
+.posterHero {
+  background: var(--gradient-poster-hero);
+  border-bottom: 1px solid var(--color-border-gold);
+}
+
+.posterHero .backdrop {
+  display: none;
+}
+
+
+/* Holds the caption's place while the film's details load, so the layout does not jump. */
+.captionWait {
+  display: block;
+  width: 10rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background: var(--color-chip);
+}
+
+/* Phones: the posters share the width so every one is fully visible; tapping a poster replaces the arrows. */
+@media (max-width: 47.99rem) {
+  .frame .thumb {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 3.25rem;
+    max-width: 8rem;
+  }
+
+  .frame .picker .arrowBtn {
+    display: none;
+  }
+
+  /* With the arrows hidden, the first and last posters carry the centring margins. */
+  .frame .picker > :nth-child(2) {
+    margin-inline-start: auto;
+  }
+
+  .frame .picker > :nth-last-child(2) {
+    margin-inline-end: auto;
+  }
+}

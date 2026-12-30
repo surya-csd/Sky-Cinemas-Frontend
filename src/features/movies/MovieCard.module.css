@@ -1,0 +1,231 @@
+.card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--border-poster);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-glow);
+}
+
+.art img {
+  transition: transform var(--duration-cinema) var(--easing-cinema);
+}
+
+.card:hover .art img,
+.card:focus-within .art img {
+  transform: scale(1.06);
+}
+
+.art {
+  display: block;
+  height: 100%;
+}
+
+.art > * {
+  height: 100%;
+  border-radius: 0;
+}
+
+.info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-5) var(--space-2) var(--space-2);
+  background: var(--gradient-caption);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+@media (--tablet-up) {
+  .title {
+    font-size: var(--font-size-md);
+  }
+}
+
+.title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.facts {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.actions > * {
+  flex: 1 1 auto;
+  min-height: 2.25rem;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.slot {
+  position: relative;
+  height: 100%;
+}
+
+/* With a pointer, a larger card opens over the poster, as in the Movies design. Touch screens keep the card as is. */
+@media (hover: hover) {
+  .card:not(.featured) .details {
+    display: none;
+  }
+
+  .slot:hover,
+  .slot:focus-within {
+    z-index: 20;
+  }
+
+  .slot:hover .card:not(.featured),
+  .slot:focus-within .card:not(.featured) {
+    visibility: hidden;
+  }
+
+}
+
+.featured {
+  border-color: var(--color-border-cyan);
+  box-shadow: var(--shadow-cyan);
+}
+
+.featured .title {
+  font-size: var(--font-size-2xl);
+}
+
+.featured .title a {
+  color: var(--color-accent);
+}
+
+.featured .actions > * {
+  flex: 0 0 auto;
+}
+
+.art > * {
+  width: 100%;
+  aspect-ratio: auto;
+}
+
+/* The whole card opens the movie page. The buttons stay separate targets above the link. */
+.title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* VIP lounge poster: gold frame, crown badge and a light sweep across the artwork. */
+.vipCard {
+  border: 1px solid var(--color-accent);
+  box-shadow: var(--glow-vip);
+}
+
+.vipCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--gradient-shine);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.vipCard:hover::before {
+  transform: translateX(120%);
+  transition: transform 900ms var(--easing-cinema);
+}
+
+.vipBadge {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-3);
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-gold);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+/* Phones: two narrow posters share a row, so the card shows the title, one line of facts and one row of buttons (the trailer as an
+   icon), leaving most of the artwork visible. The words stay in the button for screen readers. */
+@media (max-width: 47.99rem) {
+  .info {
+    padding: var(--space-6) var(--space-2) var(--space-2);
+  }
+
+  .title,
+  .featured .title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .facts {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-size-2xs);
+  }
+
+  /* The genre line is left to the film's page. */
+  .details .facts > p + p {
+    display: none;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+  }
+
+  .actions > *,
+  .featured .actions > * {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding-inline: var(--space-1);
+    font-size: var(--font-size-2xs);
+    white-space: nowrap;
+  }
+
+  .actions > :first-child svg {
+    display: none;
+  }
+
+  .actions > .iconButton {
+    flex: 0 0 2.25rem;
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}

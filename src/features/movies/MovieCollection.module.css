@@ -1,0 +1,43 @@
+.grid {
+  display: grid;
+  /* Phone: two posters per row, so a long list is quick to scan. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  aspect-ratio: 2 / 3;
+}
+
+.grid .title,
+.grid h3 {
+  font-size: var(--font-size-sm);
+}
+
+
+@media (--tablet-up) {
+  .grid {
+    gap: var(--space-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (--desktop-up) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .grid > .wide {
+    position: relative;
+    grid-column: span 2;
+    aspect-ratio: auto;
+  }
+
+  .grid > .wide > * {
+    position: absolute;
+    inset: 0;
+  }
+}

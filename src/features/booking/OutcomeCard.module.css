@@ -1,0 +1,98 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  padding-block: var(--space-6);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100%, 34rem);
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  text-align: center;
+  background: var(--gradient-modal);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift), var(--shadow-gold);
+  animation: rise var(--duration-cinema) var(--easing-cinema);
+}
+
+/* A soft spotlight above the card, like a screen being lit. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -2rem 15% auto;
+  height: 6rem;
+  z-index: -1;
+  background: radial-gradient(ellipse at top, var(--color-border-violet), transparent 70%);
+  filter: blur(12px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-gold);
+}
+
+.cancelled {
+  color: var(--color-success);
+  box-shadow: var(--shadow-glow);
+}
+
+.expired {
+  color: var(--color-accent);
+  box-shadow: var(--shadow-gold);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.02em;
+}
+
+.message {
+  margin: 0;
+  max-width: 26rem;
+  font-size: var(--font-size-md);
+}
+
+.note {
+  margin: 0;
+  max-width: 26rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.actions > * {
+  flex: 1 1 11rem;
+}

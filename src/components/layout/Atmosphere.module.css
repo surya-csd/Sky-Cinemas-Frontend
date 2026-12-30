@@ -1,0 +1,10 @@
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    url('../../assets/atmosphere-night.webp') center 40rem / max(100%, 80rem) auto repeat-y,
+    var(--gradient-page);
+}

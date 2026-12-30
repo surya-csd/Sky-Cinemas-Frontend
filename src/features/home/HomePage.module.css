@@ -1,0 +1,32 @@
+/* The home page keeps the brighter card gradient; every other page uses the darker one from the tokens. */
+.page {
+  --gradient-panel: var(--gradient-home-panel);
+  --gradient-panel-warm: var(--gradient-home-panel-warm);
+  --gradient-panel-cool: var(--gradient-home-panel);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-bottom: var(--space-8);
+}
+
+/* Quick booking: on a phone it sits fully BELOW the hero banner (nothing is covered); from tablet up it rises slightly over the banner's foot. */
+.page > :first-child {
+  position: relative;
+  z-index: 2;
+  margin-top: var(--space-5);
+}
+
+@media (--tablet-up) {
+  .page > :first-child {
+    margin-top: calc(-1 * var(--hero-overlap));
+  }
+}
+
+.sectionHead {
+  text-align: center;
+}
+
+.sectionHead p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

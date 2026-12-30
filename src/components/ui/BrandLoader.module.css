@@ -1,0 +1,166 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 14rem;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--palette-violet) 55%, transparent), transparent 75%);
+  border-radius: var(--radius-lg);
+}
+
+.page {
+  min-height: 60vh;
+}
+
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.glow {
+  position: absolute;
+  inset: -0.75rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--palette-gold) 38%, transparent), transparent 68%);
+  border-radius: var(--radius-pill);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+/* A thin ring painted with the site's colours; only its outline shows. */
+.ring {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, transparent 0%, var(--palette-gold) 35%, var(--palette-cyan) 70%, var(--palette-lilac) 90%, transparent 100%);
+  border-radius: var(--radius-pill);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), var(--palette-ink) calc(100% - 3px));
+  animation: turn 1.6s linear infinite;
+}
+
+.logo {
+  position: relative;
+  width: 4.25rem;
+  height: auto;
+  animation: pulse-logo 2.4s ease-in-out infinite;
+}
+
+.label {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 0.2rem;
+  margin-left: 0.3rem;
+}
+
+.dots i {
+  width: 0.3rem;
+  height: 0.3rem;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  animation: hop 1.2s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.bar {
+  position: relative;
+  width: min(14rem, 60%);
+  height: 3px;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border-radius: var(--radius-pill);
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--palette-gold), var(--palette-cyan), transparent);
+  border-radius: var(--radius-pill);
+  animation: sweep 1.5s var(--easing-cinema) infinite;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.inline .ring {
+  position: relative;
+  inset: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), var(--palette-ink) calc(100% - 1px));
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pulse-logo {
+  50% {
+    transform: scale(0.95);
+    opacity: 0.88;
+  }
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-0.3rem);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .glow,
+  .logo,
+  .dots i,
+  .bar::after {
+    animation: none;
+  }
+}

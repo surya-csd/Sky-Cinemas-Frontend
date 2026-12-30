@@ -1,0 +1,264 @@
+.features {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-4);
+  list-style: none;
+}
+
+.features li {
+  overflow: hidden;
+  background: var(--gradient-panel);
+  border: 1px solid var(--color-border-violet);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.features img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.features div {
+  padding: var(--space-4);
+}
+
+.features h2 {
+  color: var(--color-accent);
+  font-size: var(--font-size-md);
+}
+
+.features p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* The "See all" pill is taller than the title, so the row is centred and owns the space above the posters. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.head h2 {
+  min-width: 0;
+  margin: 0;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movies a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.movies small {
+  color: var(--color-text-muted);
+}
+
+.art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glow-vip);
+  transition:
+    transform var(--duration-cinema) var(--easing-cinema),
+    box-shadow var(--duration-cinema) var(--easing-cinema),
+    border-color var(--duration-base) var(--easing-standard);
+}
+
+.art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--gradient-caption);
+  opacity: 0.55;
+  transition: opacity var(--duration-base) var(--easing-standard);
+}
+
+.art img {
+  transition: transform 900ms var(--easing-cinema);
+}
+
+.reveal {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-6) var(--space-3) var(--space-3);
+  background: var(--gradient-caption);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity var(--duration-base) var(--easing-standard),
+    transform var(--duration-cinema) var(--easing-cinema);
+}
+
+.book {
+  padding: var(--space-2) var(--space-5);
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.more {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+  text-transform: uppercase;
+}
+
+.movies a:hover .art,
+.movies a:focus-visible .art {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-pop), var(--glow-vip);
+  transform: translateY(-0.5rem) scale(1.03);
+}
+
+.movies a:hover .art img,
+.movies a:focus-visible .art img {
+  transform: scale(1.08);
+}
+
+.movies a:hover .reveal,
+.movies a:focus-visible .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.movies a:hover .art::after,
+.movies a:focus-visible .art::after {
+  opacity: 0.9;
+}
+
+.movies strong {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-md);
+}
+
+@media (hover: none) {
+  .reveal {
+    display: none;
+  }
+}
+
+.rating,
+.time {
+  position: absolute;
+  left: var(--space-2);
+}
+
+.rating {
+  top: var(--space-2);
+  background: var(--color-chip);
+  border-radius: var(--radius-pill);
+}
+
+.time {
+  z-index: 1;
+  bottom: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+}
+
+@media (--tablet-up) {
+  .features {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.movies a:hover .time,
+.movies a:focus-visible .time {
+  opacity: 0;
+}
+
+.art > * {
+  border: 0;
+  box-shadow: none;
+}
+
+/* A light sweep crosses the poster on hover. */
+.art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--gradient-shine);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.movies a:hover .art::before,
+.movies a:focus-visible .art::before {
+  transform: translateX(120%);
+  transition: transform 900ms var(--easing-cinema);
+}
+
+/* Crown ribbon, and a cinematic hover: letterbox bars close in, the poster tilts toward you and the title turns gold. */
+.crown {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-end: var(--space-2);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-3);
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-gold);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.12em;
+}
+
+.art {
+  transform-style: preserve-3d;
+}
+
+.art::after {
+  background: var(--gradient-letterbox), var(--gradient-caption);
+  background-size: 100% 100%;
+}
+
+.movies a:hover .art,
+.movies a:focus-visible .art {
+  transform: perspective(60rem) rotateX(2deg) translateY(-0.5rem) scale(1.04);
+}
+
+.movies strong {
+  transition: color var(--duration-base) var(--easing-standard);
+}
+
+.movies a:hover strong,
+.movies a:focus-visible strong {
+  color: var(--color-accent);
+}

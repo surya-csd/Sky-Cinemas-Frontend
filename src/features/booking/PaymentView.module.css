@@ -1,0 +1,246 @@
+/* Payment: a method list on the left, a ticket-style order summary on the right. Text is start-aligned, values end-aligned. */
+.methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.sub {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tap {
+  display: grid;
+  flex: none;
+  width: 3rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--color-text-muted);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-md);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-text-muted);
+  border-radius: var(--radius-pill);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.optionText strong {
+  font-size: var(--font-size-md);
+}
+
+.optionText small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+.active {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-gold);
+}
+
+.active .radio {
+  background: radial-gradient(circle, var(--color-accent) 45%, transparent 50%);
+  border-color: var(--color-accent);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.marks {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.mark {
+  display: inline-grid;
+  min-width: 3.25rem;
+  height: 1.75rem;
+  place-items: center;
+  padding-inline: var(--space-2);
+  color: var(--color-mark-ink);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  background: var(--color-mark-bg);
+  border-radius: var(--radius-sm);
+}
+
+.circles {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circles i {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-mark-red);
+}
+
+.circles i + i {
+  margin-inline-start: -0.4rem;
+  background: var(--color-mark-orange);
+  mix-blend-mode: multiply;
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* The order summary ticket. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.summaryHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.summaryTitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.film {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-md);
+}
+
+.poster {
+  flex: 0 0 4.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.filmText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.kicker {
+  color: var(--color-text-muted);
+}
+
+.filmTitle {
+  font-size: var(--font-size-md);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.lines > div,
+.due {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lines dt {
+  color: var(--color-text-muted);
+}
+
+.lines dd {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  text-align: end;
+}
+
+.due {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.due strong {
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+}
+
+.action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.action > * {
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
+  white-space: nowrap;
+}

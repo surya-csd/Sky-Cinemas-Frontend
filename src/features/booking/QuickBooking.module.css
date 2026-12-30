@@ -1,0 +1,88 @@
+.panel {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  background: var(--gradient-find);
+  border: 1px solid var(--color-border-cyan);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-cyan);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.head h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-info);
+  background: var(--color-tint);
+  border: 1px solid var(--color-border-cyan);
+  border-radius: var(--radius-md);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-inline-start: auto;
+  padding: 0.25rem var(--space-3);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-cyan);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+}
+
+/* Phone: movie and experience take a full row; date and time share a row; quantity and Book Now share a row. */
+.fields {
+  --fields: 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0 var(--space-3);
+}
+
+.fields > :nth-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+
+.submit {
+  margin-bottom: var(--space-4);
+}
+
+@media (--tablet-up) {
+  .fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fields > :nth-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
+@media (--desktop-up) {
+  .fields {
+    grid-template-columns: repeat(var(--fields, 5), minmax(0, 1fr)) auto;
+  }
+}
+
+/* Phones: the tag line is dropped so the panel is shorter, and it sits clear of the hero's film strip. */
+@media (max-width: 47.99rem) {
+  .chip {
+    display: none;
+  }
+
+  .head {
+    margin-bottom: var(--space-2);
+  }
+}

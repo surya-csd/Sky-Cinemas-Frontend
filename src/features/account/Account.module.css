@@ -1,0 +1,280 @@
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.side nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  color: var(--color-text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.current {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  box-shadow: var(--shadow-gold);
+  font-weight: var(--font-weight-bold);
+}
+
+.side nav button {
+  justify-content: flex-start;
+  padding-inline: var(--space-3);
+  color: var(--color-danger);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.narrow {
+  display: flex;
+  flex-direction: column;
+  max-width: 32rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.form {
+  display: grid;
+  column-gap: var(--space-4);
+}
+
+.form .full {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* A saved/failed message gets room of its own above the buttons instead of running into them. */
+.form .full + .full {
+  margin-top: var(--space-3);
+}
+
+.thumb {
+  flex: 0 0 5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.grow {
+  flex: 1 1 14rem;
+}
+
+.grow h2 {
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-md);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 20rem);
+  aspect-ratio: 1.6;
+  padding: var(--space-4);
+  background: var(--gradient-card-art);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-gold);
+  font-family: var(--font-mono);
+}
+
+.stats {
+  display: grid;
+  flex: 1 1 16rem;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.stats > div {
+  padding: var(--space-3);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stats strong {
+  display: block;
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+}
+
+.stats progress {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.stats .full {
+  grid-column: 1 / -1;
+}
+
+@media (--tablet-up) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (--desktop-up) {
+  .layout {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+
+  .side nav {
+    flex-direction: column;
+  }
+}
+
+.side {
+  border-color: var(--color-border-gold);
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+.recovery {
+  width: min(100%, 36rem);
+}
+
+.recovery .narrow {
+  max-width: none;
+}
+
+.pair {
+  display: grid;
+  column-gap: var(--space-3);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.art {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.number {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-2) 0 var(--space-4);
+  font-family: var(--font-mono);
+}
+
+.cards .form {
+  grid-template-columns: 1fr;
+}
+
+@media (--tablet-up) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (--desktop-up) {
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  }
+}
+
+/* Buttons: one tidy block, equal height. The main action spans the row, the others share the next row. */
+.recovery .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recovery .actions > :first-child {
+  grid-column: 1 / -1;
+}
+
+.actions > * {
+  min-height: 3rem;
+  justify-content: center;
+}
+
+.cards > :first-child .actions,
+.cards > :first-child > a {
+  margin-top: var(--space-4);
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
+}
+
+/* Card figures: three tiles in a row, label above the value, nothing wrapping mid-word. */
+.stats {
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+.stats > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.art {
+  max-width: 26rem;
+  margin-inline: auto;
+}

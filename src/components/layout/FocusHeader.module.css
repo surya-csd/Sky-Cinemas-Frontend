@@ -1,0 +1,53 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  box-shadow: var(--shadow-header);
+  background: var(--gradient-header);
+  border-bottom: 1px solid var(--color-border-violet);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--header-height);
+  padding-block: var(--space-2);
+}
+
+/* Phone: back, logo and language share one row; the step bar sits on its own row underneath. */
+.start {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.end {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (--tablet-up) {
+  .start {
+    flex: 0 1 auto;
+    gap: var(--space-4);
+  }
+}
+
+.center {
+  order: 3;
+  flex-basis: 100%;
+}
+
+@media (--desktop-up) {
+  .center {
+    order: 0;
+    flex-basis: auto;
+  }
+}

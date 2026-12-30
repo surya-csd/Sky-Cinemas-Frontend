@@ -1,0 +1,31 @@
+.wrap {
+  filter: drop-shadow(var(--drop-ticket));
+}
+
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--ticket-pad);
+  color: var(--color-text);
+  border-radius: var(--radius-lg);
+}
+
+.ticket {
+  --ticket-pad: clamp(var(--space-4), 3vw, var(--space-6));
+}
+
+.steel {
+  background: var(--gradient-ticket-steel);
+}
+
+.violet {
+  background: var(--gradient-ticket-violet);
+}
+
+.tear {
+  height: 0;
+  margin-inline: calc(-1 * var(--ticket-pad));
+  border-top: 2px dashed var(--color-ticket-line);
+}

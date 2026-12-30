@@ -1,0 +1,377 @@
+.topTen {
+  /* Full width of the screen, at the same height. */
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: var(--space-5) max(var(--container-gutter), calc(50vw - 40rem));
+  border-inline: 0;
+  border-radius: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    var(--palette-ink),
+    var(--palette-night) 60%,
+    var(--palette-slate)
+  );
+  border-block: 1px solid var(--color-border-gold);
+}
+
+.topTen h2,
+.topTen p {
+  margin-bottom: var(--space-1);
+}
+
+.topTen > * {
+  position: relative;
+}
+
+.topTen p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.topTen > div {
+  max-width: 32rem;
+  z-index: 2;
+}
+
+.topTenLink {
+  margin-top: var(--space-3);
+}
+
+/* The Top 10 picture (empty hall on the left, golden statue and film reels on the right) fills the banner. A dark shade over the words
+   side, plus a general dimming, keeps the text clear and gives the banner its deep cinema feel. */
+.topTen > .art {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 85% 25%;
+  pointer-events: none;
+}
+
+.topTen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    var(--gradient-banner-shade),
+    linear-gradient(
+      color-mix(in srgb, var(--palette-ink) 55%, transparent),
+      color-mix(in srgb, var(--palette-ink) 55%, transparent)
+    );
+  pointer-events: none;
+}
+
+@media (--tablet-up) {
+  .topTen {
+    min-height: 15rem;
+  }
+
+  .topTen::before {
+    background:
+      var(--gradient-banner-shade),
+      linear-gradient(
+        color-mix(in srgb, var(--palette-ink) 30%, transparent),
+        color-mix(in srgb, var(--palette-ink) 30%, transparent)
+      );
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+/* The VIP card: the picture runs edge to edge down the left side, with no frame around it. */
+.split.vip {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.vip .cover {
+  border-radius: 0;
+}
+
+.vip .copy {
+  padding: var(--space-6);
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.big {
+  font-size: var(--font-size-2xl);
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.copy p,
+.copy li {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.ticks {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.ticks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ticks svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 0%;
+  display: grid;
+  justify-self: center;
+  width: min(100%, 22rem);
+  perspective: 900px;
+}
+
+.cardChip {
+  grid-column: 1;
+  width: 2.5rem;
+  height: 1.9rem;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-chip);
+}
+
+.cardShine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--gradient-card-shine);
+  border-radius: inherit;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--easing-standard);
+}
+
+.card {
+  position: relative;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition:
+    transform var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  justify-self: center;
+  width: 100%;
+  aspect-ratio: 1.6;
+  padding: var(--space-4) var(--space-5);
+  background: var(--gradient-card-art);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-gold);
+}
+
+.card img {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 40%;
+}
+
+.cardTag {
+  justify-self: start;
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.cardName {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+}
+
+.cardNumber {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.four {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.occasion {
+  overflow: hidden;
+  background: var(--gradient-panel);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.gold {
+  background: var(--gradient-panel);
+}
+
+.mint {
+  background: var(--gradient-panel);
+}
+
+.coral {
+  background: var(--gradient-panel);
+}
+
+.violet {
+  border-color: var(--color-border-violet);
+}
+
+.occasion > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.occasion > div {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.occasion h3 {
+  font-size: var(--font-size-md);
+}
+
+.occasion p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* 1-4 snacks share the row equally; more than 4 scroll sideways. */
+.snacks {
+  --count: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (--tablet-up) {
+  .snacks {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+}
+
+.scroll {
+  display: flex;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scroll-snap-type: x proximity;
+}
+
+.scroll .snack {
+  flex: 0 0 clamp(11rem, 23%, 16rem);
+  scroll-snap-align: start;
+}
+
+.snack {
+  overflow: hidden;
+  background: var(--gradient-panel-warm);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.snack img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+}
+
+.snack strong {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+@media (--desktop-up) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.ranking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sampleNote {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .stage:hover .card {
+    box-shadow: var(--shadow-pop), var(--shadow-gold);
+    transition: box-shadow var(--duration-base) var(--easing-standard);
+  }
+
+  .stage:hover .cardShine {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transform: none;
+  }
+}
+
+.kicker {
+  margin: 0 0 var(--space-1);
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}

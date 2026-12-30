@@ -1,0 +1,575 @@
+.columns {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.stack,
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heading {
+  font-size: var(--font-size-xl);
+}
+
+.subheading {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.label {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.375rem;
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: background var(--duration-base) var(--easing-standard);
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  inset: 0.125rem auto 0.125rem 0.125rem;
+  width: 1rem;
+  background: var(--color-text);
+  border-radius: var(--radius-pill);
+  transition: transform var(--duration-base) var(--easing-cinema);
+}
+
+.switch input:checked + .track {
+  background: var(--gradient-gold);
+  border-color: var(--color-accent);
+}
+
+.switch input:checked + .track::after {
+  background: var(--color-on-primary);
+  transform: translateX(1.125rem);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.switch input:disabled + .track {
+  opacity: 0.5;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-xs);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend li::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--color-seat);
+  border-radius: var(--radius-sm);
+}
+
+.legend li[data-seat='family']::before {
+  border-color: var(--color-seat-family);
+}
+
+.legend li[data-seat='selected']::before {
+  border-color: var(--color-seat-selected);
+  background: var(--color-seat-selected);
+}
+
+.legend li[data-seat='taken']::before {
+  border-color: var(--color-seat-taken);
+}
+
+.terms {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.film {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.thumb {
+  flex: 0 0 4.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: var(--glass-border);
+}
+
+.total strong {
+  color: var(--color-accent);
+  font-size: var(--font-size-lg);
+}
+
+.lines {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+@media (--desktop-up) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+}
+
+.aside .head {
+  flex-wrap: nowrap;
+}
+
+.centred {
+  width: min(100%, 60rem);
+  margin-inline: auto;
+}
+
+.views {
+  display: inline-flex;
+  margin-inline-end: var(--space-3);
+  padding: 0.1875rem;
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.viewButton {
+  min-width: 3rem;
+  min-height: 2rem;
+  padding: 0 var(--space-3);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition:
+    background var(--duration-base) var(--easing-standard),
+    color var(--duration-base) var(--easing-standard);
+}
+
+.viewButton[aria-pressed='true'] {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}
+
+.viewButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.summary {
+  min-width: 0;
+}
+
+.summary .total {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stub > a,
+.stub > button {
+  width: 100%;
+}
+
+.barcode {
+  display: block;
+  height: 2rem;
+  background: var(--gradient-barcode);
+  opacity: 0.6;
+}
+
+/* Seat-map controls (2D/3D and zoom) stay in the top-right corner of the panel. */
+.head {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.head > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.head > .zoom {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 40rem) {
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .head > div:first-child {
+    flex: 1 1 100%;
+  }
+
+  .head > .zoom {
+    flex-wrap: wrap;
+    margin-inline-start: 0;
+  }
+}
+
+/* Booking summary as a cinema pass: brand header, film, seats, price, then the tear-off stub. */
+.ticketHead {
+  padding-bottom: var(--space-3);
+  text-align: center;
+  border-bottom: 1px solid var(--color-ticket-line);
+}
+
+.brand {
+  margin: 0;
+  color: var(--color-accent);
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ticketTitle {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.summary .thumb {
+  flex-basis: 6rem;
+  border: 1px solid var(--color-border-panel);
+}
+
+.filmText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.filmTitle {
+  font-size: var(--font-size-lg);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.screening {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.seatsBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.seatsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.seatsHead h3 {
+  font-size: var(--font-size-md);
+}
+
+.summary .total {
+  align-items: center;
+  font-size: var(--font-size-sm);
+}
+
+.seatsHead h3 {
+  white-space: nowrap;
+}
+
+.seatsHead button {
+  min-height: 2rem;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-xs);
+}
+
+.summary .total strong {
+  font-size: var(--font-size-md);
+}
+
+/* The booking summary ticket follows the page while the seat map scrolls, like the film card on the showtime screen. */
+@media (--desktop-up) {
+  .columns > :last-child {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}
+
+/* Phones: a compact bar stuck to the bottom shows the seats and total while the full summary is scrolled out of sight. */
+.mobileBar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--gradient-panel);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -0.5rem 1.5rem color-mix(in srgb, var(--palette-ink) 60%, transparent);
+}
+
+.mobileBarText {
+  display: grid;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.mobileBarText span {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobileBarLink {
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  color: var(--palette-ink);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--palette-lilac), var(--palette-cyan));
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 67.99rem) {
+  .mobileBar {
+    display: flex;
+  }
+}
+
+/* "Terms & Conditions" in the consent line is a link, shown as bold gold text without an underline. */
+.termsLink {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.termsLink:hover,
+.termsLink:focus-visible {
+  color: var(--color-text);
+}
+
+/* The poster keeps its own proportions at the top-left of the film block; the text lines up with its top edge. */
+.summary .film {
+  align-items: flex-start;
+}
+
+.summary .thumb {
+  align-self: flex-start;
+  line-height: 0;
+}
+
+.summary .filmText {
+  gap: var(--space-2);
+  padding-top: 0;
+}
+
+.summary .filmTitle {
+  margin: 0;
+}
+
+/* "Change date or showtime" on the seat page. */
+.switcher {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-2) var(--space-3);
+}
+
+.switcherToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--color-chip);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--easing-standard), color var(--duration-base) var(--easing-standard);
+}
+
+.switcherToggle:hover,
+.switcherToggle:focus-visible {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}
+
+.switcherToggle svg:last-child {
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.switcherToggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+
+.switcherBody {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--palette-ink) 40%, transparent);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+}
+
+.switcherGap {
+  height: var(--space-3);
+}
+
+.flipped {
+  transform: rotate(180deg);
+}
+
+/* Small caption above a group of choices ("Show Date", "Show Time"). */
+.fieldLabel {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.termsList {
+  display: grid;
+  gap: var(--space-4);
+  max-height: 60dvh;
+  margin: var(--space-3) 0 0;
+  padding: 0 var(--space-3) 0 var(--space-5);
+  overflow-y: auto;
+}
+
+.termsList h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-md);
+}
+
+.termsList p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.termsButton {
+  padding: 0;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  text-transform: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.termsButton:hover,
+.termsButton:focus-visible {
+  color: var(--color-text);
+}

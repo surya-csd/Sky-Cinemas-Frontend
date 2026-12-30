@@ -1,0 +1,67 @@
+.seat {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .seat {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.unknown {
+  border-style: dashed;
+}
+
+.mapScroll {
+  --cell-w: 2.125rem;
+  --label-w: 1.75rem;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vipMap {
+  --cell-w: 3.25rem;
+}
+
+/* One grid for the whole hall: the row letters sit in fixed columns at both ends and every seat column lines up between rows. */
+.mapScroll .gridRow {
+  --cols: 1; /* the real count is set on each row */
+  display: grid;
+  grid-template-columns: var(--label-w) repeat(var(--cols), var(--cell-w)) var(--label-w);
+  justify-content: center;
+  justify-items: center;
+}
+
+.label {
+  justify-self: stretch;
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+}
+
+
+.areaNote {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+  text-align: center;
+}
+
+.notice {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.summaryList {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.summaryList strong {
+  color: var(--color-text);
+}

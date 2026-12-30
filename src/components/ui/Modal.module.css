@@ -1,0 +1,92 @@
+.dialog {
+  width: min(32rem, 100% - 2 * var(--container-gutter));
+  padding: var(--space-5) var(--space-6) var(--space-5);
+  color: var(--color-text);
+  background: var(--gradient-modal);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop), var(--shadow-gold);
+}
+
+.dialog[open] {
+  animation: modal-in var(--duration-cinema) var(--easing-cinema);
+}
+
+.dialog[open]::backdrop {
+  animation: fade-in var(--duration-cinema) var(--easing-standard);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+  backdrop-filter: var(--glass-blur);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.wide {
+  /* As wide as fits, but never taller than the window: 16:9 picture plus the title row. */
+  width: min(64rem, 100% - 2 * var(--container-gutter), (100dvh - 9rem) * 16 / 9);
+}
+
+/* Trailer: only the player, no card around it. The close button sits right above the video. */
+.plain {
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Media fades in without scaling: a video player that measures itself mid-scale keeps the wrong size on some phones. */
+.plain[open] {
+  animation-name: fade-in;
+}
+
+.plain .header {
+  justify-content: flex-end;
+  margin-bottom: var(--space-2);
+}
+
+.plain .header {
+  justify-content: space-between;
+}
+
+.plain .header h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

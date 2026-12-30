@@ -1,0 +1,245 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 36rem;
+  margin: var(--space-6) auto;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  background: var(--gradient-panel);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.card h1 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xl);
+}
+
+.code {
+  margin: 0;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: var(--font-size-error-code);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--space-3);
+  color: var(--color-accent);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+}
+
+.text {
+  max-width: 28rem;
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.actions > * {
+  gap: var(--space-2);
+}
+
+/* ---- 404: projection-room scene ---- */
+.stage {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  margin: var(--space-4) auto var(--space-6);
+  padding: var(--space-5) var(--space-3);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--gradient-panel);
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.beam {
+  position: absolute;
+  inset: -10% 20% auto;
+  z-index: -1;
+  height: 120%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--palette-gold) 22%, transparent), transparent 70%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  opacity: 0.7;
+  animation: beam 5s ease-in-out infinite;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 38rem);
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  background: color-mix(in srgb, var(--palette-ink) 55%, transparent);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 3rem color-mix(in srgb, var(--palette-gold) 18%, transparent);
+  animation: flicker 6s steps(1, end) infinite;
+}
+
+.screen h1 {
+  margin: var(--space-2) 0;
+  font-size: var(--font-size-2xl);
+}
+
+.screen .code {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.reel {
+  display: inline-grid;
+  place-items: center;
+  width: 0.9em;
+  height: 0.9em;
+  border: 0.09em solid var(--palette-gold);
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(circle, var(--palette-ink) 0 14%, transparent 15%),
+    radial-gradient(circle at 50% 22%, var(--palette-ink) 0 9%, transparent 10%),
+    radial-gradient(circle at 78% 50%, var(--palette-ink) 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 78%, var(--palette-ink) 0 9%, transparent 10%),
+    radial-gradient(circle at 22% 50%, var(--palette-ink) 0 9%, transparent 10%),
+    var(--gradient-gold);
+  animation: spin 6s linear infinite;
+}
+
+.reel i {
+  display: block;
+}
+
+.reelLabel {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.ticket {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-on-primary);
+  text-align: center;
+  background: var(--gradient-gold);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.14em;
+  transform: rotate(-2deg);
+  animation: bob 4s ease-in-out infinite;
+  mask:
+    radial-gradient(circle 0.55rem at 0 50%, transparent 98%, var(--palette-ink)) left / 51% 100% no-repeat,
+    radial-gradient(circle 0.55rem at 100% 50%, transparent 98%, var(--palette-ink)) right / 51% 100% no-repeat;
+}
+
+.ticket strong {
+  font-size: var(--font-size-md);
+  letter-spacing: 0.08em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+}
+
+.links a {
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text-muted);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-gold);
+}
+
+.star {
+  position: absolute;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--palette-gold-light);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0.75rem var(--palette-gold);
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star:nth-of-type(1) { top: 12%; left: 8%; }
+.star:nth-of-type(2) { top: 22%; right: 10%; animation-delay: 0.8s; }
+.star:nth-of-type(3) { bottom: 18%; left: 14%; animation-delay: 1.6s; }
+.star:nth-of-type(4) { bottom: 30%; right: 6%; animation-delay: 2.2s; }
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: rotate(-2deg) translateY(-0.4rem);
+  }
+}
+
+@keyframes beam {
+  50% {
+    opacity: 0.35;
+    transform: skewX(4deg);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes flicker {
+  0%, 92%, 96%, 100% {
+    opacity: 1;
+  }
+  93%, 97% {
+    opacity: 0.82;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam,
+  .screen,
+  .reel,
+  .ticket,
+  .star {
+    animation: none;
+  }
+}

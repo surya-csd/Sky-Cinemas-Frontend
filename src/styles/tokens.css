@@ -1,0 +1,262 @@
+/*
+ * The single source of design values, taken from the Figma export. Components use var(--token) only;
+ * tests/styleGuard.test.ts fails the build if a stylesheet hardcodes a colour or font setting.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Palette sampled from the Figma homepage */
+  --palette-magenta: #6b1679;
+  --palette-plum: #5b136a;
+  --palette-indigo: #290d3f;
+  --palette-violet: #461577;
+  --palette-night: #121524;
+  --palette-slate: #181a28;
+  --palette-ink: #0e0d1a;
+  /* Primary gold = the circled swatch from the client reference (sampled left to right). */
+  --palette-gold: #eaaf1e;
+  --palette-gold-light: #f4c33a;
+  --palette-gold-deep: #b76e17;
+  --palette-gold-mid: #d08714;
+  --palette-gold-warm: #df9c17;
+  --palette-cyan: #35d0e0;
+  --palette-lilac: #c79bff;
+  --palette-coral: #ff8f7a;
+  --palette-mint: #5fe0b0;
+  --palette-white: #ffffff;
+  --palette-mist: #cbc4dd;
+
+  /* Semantic colours */
+  --color-bg: var(--palette-indigo);
+  --color-surface: var(--palette-night);
+  --color-text: var(--palette-white);
+  --color-text-muted: var(--palette-mist);
+  --color-primary: var(--palette-gold);
+  --color-on-primary: #1d1405;
+  --color-secondary: rgb(38 22 70 / 85%);
+  --color-secondary-hover: rgb(70 36 112 / 90%);
+  --color-on-secondary: var(--palette-white);
+  --color-accent: var(--palette-gold);
+  --color-border: rgb(255 255 255 / 14%);
+  --color-border-gold: rgb(234 175 30 / 55%);
+  --color-border-cyan: rgb(53 208 224 / 45%);
+  --color-border-violet: rgb(199 155 255 / 40%);
+  --color-field: rgb(10 9 20 / 72%);
+  --color-chip: rgb(16 14 30 / 70%);
+  --color-overlay: rgb(8 5 16 / 76%);
+  --color-danger: var(--palette-coral);
+  --color-success: var(--palette-mint);
+  --color-warning: var(--palette-gold);
+  --color-info: var(--palette-cyan);
+  --color-focus: var(--palette-cyan);
+  --color-seat: var(--palette-cyan);
+  --color-seat-fill: rgb(53 208 224 / 28%);
+  --color-seat-family-fill: rgb(255 219 107 / 28%);
+  --color-seat-family: var(--palette-gold-light);
+  --color-seat-selected: var(--palette-mint);
+  --color-seat-taken: var(--palette-coral);
+  --color-vip: var(--palette-lilac);
+  --filter-logo-edge: none;
+  --color-late-night: #a9b4ff;
+  --gradient-vip-chip: linear-gradient(135deg, rgb(199 155 255 / 22%), rgb(240 200 90 / 18%));
+  --gradient-late-chip: linear-gradient(135deg, #221a52, #130d30);
+  --shadow-late-glow: 0 0 8px rgb(120 110 255 / 18%);
+
+  /* Backgrounds */
+  --gradient-page: linear-gradient(180deg, #080e24 0%, #14205a 9%, #1f1a5c 34%, #2a1a66 60%, #171248 85%, #0c0f26 100%);
+  --gradient-page-depth:
+    radial-gradient(60rem 42rem at 8% 6%, rgb(122 30 140 / 55%), transparent 65%),
+    radial-gradient(52rem 44rem at 96% 38%, rgb(70 40 190 / 40%), transparent 65%),
+    radial-gradient(58rem 40rem at 30% 100%, rgb(30 60 170 / 30%), transparent 65%);
+  --gradient-gold-ring-soft: linear-gradient(135deg, rgb(240 200 90 / 45%), rgb(240 200 90 / 45%));
+  --gradient-find: linear-gradient(115deg, #123478, #0d6286 55%, #138082);
+  --color-tint: rgb(255 255 255 / 8%);
+  --color-chip-deep: rgb(8 24 60 / 45%);
+  --shadow-inset: 0 0 0 1px rgb(0 0 0 / 20%) inset;
+  --gradient-card-shine: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 30%), transparent 55%);
+  --gradient-ticket-steel: linear-gradient(160deg, #2f5489 0%, #25417a 50%, #3b2f7c 100%);
+  --gradient-ticket-violet: linear-gradient(160deg, #3b50c6 0%, #4a3bb2 50%, #5c2b9e 100%);
+  --color-ticket-line: rgb(195 208 255 / 45%);
+  --gradient-info: linear-gradient(135deg, #1f6fb8 0%, #3a3fc0 100%);
+  --gradient-vip-vignette: linear-gradient(180deg, transparent 55%, rgb(10 6 30 / 70%));
+  --gradient-letterbox: linear-gradient(180deg, rgb(0 0 0 / 55%) 0, transparent 14%, transparent 86%, rgb(0 0 0 / 55%) 100%);
+  --gradient-vip-chip: linear-gradient(135deg, #2a1459 0%, #3f1f7d 55%, #2e1766 100%);
+  --shadow-button: 0 4px 14px -5px rgb(208 135 20 / 60%), inset 0 1px 0 rgb(255 240 190 / 40%);
+  --shadow-button-secondary-hover: 0 8px 18px -8px rgb(0 0 0 / 60%), 0 0 0 1px rgb(234 175 30 / 55%), 0 0 14px -4px rgb(234 175 30 / 45%);
+  --shadow-button-hover: 0 10px 22px -8px rgb(240 160 30 / 70%), 0 0 0 1px rgb(255 226 150 / 45%), inset 0 1px 0 rgb(255 245 205 / 55%);
+  --shadow-vip: 0 0 0 1px rgb(234 175 30 / 45%), 0 0 0.9rem rgb(234 175 30 / 16%);
+  --gradient-shine: linear-gradient(110deg, transparent 30%, rgb(255 226 150 / 16%) 50%, transparent 70%);
+  --glow-vip: 0 0 0 1px rgb(234 175 30 / 55%), 0 0 1.75rem rgb(234 175 30 / 35%);
+  --glow-poster: 0 0 1.25rem rgb(140 160 255 / 45%);
+  --drop-ticket: 0 14px 24px rgb(6 0 24 / 55%);
+  --gradient-barcode: repeating-linear-gradient(90deg, var(--color-text-muted) 0 2px, transparent 2px 5px, var(--color-text-muted) 5px 6px, transparent 6px 10px);
+  --gradient-field-focus: 0 0 0 3px rgb(244 205 125 / 22%);
+  --shadow-chip: inset 0 0 0 1px rgb(0 0 0 / 25%);
+  --filter-ribbon: drop-shadow(0 4px 6px rgb(0 0 0 / 55%));
+  --border-poster: 1.5px solid rgb(244 205 125 / 55%);
+  --shadow-poster: 0 10px 24px rgb(0 0 0 / 45%), inset 0 0 0 1px rgb(255 255 255 / 10%);
+  --radius-card: 0.75rem;
+  --color-pop: #1d1730;
+  --color-pop-line: rgb(255 255 255 / 14%);
+  --color-pop-button: rgb(255 255 255 / 12%);
+  --shadow-pop: 0 24px 60px rgb(5 0 20 / 70%), 0 0 0 1px rgb(0 0 0 / 40%);
+  --easing-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-leather: #2c2f3d;
+  --color-leather-vip: #6a4836;
+  --color-wood: #8c5b36;
+  --color-lamp: #ffd9a0;
+  --color-pillow-vip: #9d72f2;
+  --color-pillow-taken: #4a4558;
+  --color-vip-seat: #d9b98a;
+  --color-vip-seat-line: #9a7440;
+  --color-seat-pill: #fff6e4;
+  --color-table: rgb(255 255 255 / 8%);
+  --color-shadow-seat: rgb(0 0 0 / 45%);
+  --color-seat-taken-fill: #2a2733;
+  --color-seat-booked-line: #7c6d86;
+  --color-seat-pill-taken: rgb(0 0 0 / 35%);
+  --gradient-modal: linear-gradient(160deg, #2c1b54, #1a1230 60%, #231642);
+  --gradient-vip-vignette: linear-gradient(180deg, transparent 55%, rgb(10 6 30 / 70%));
+  --gradient-shine: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 45%) 50%, transparent 70%);
+  --shadow-lift: 0 8px 24px rgb(0 0 0 / 35%);
+  --gradient-screen: linear-gradient(180deg, rgb(120 200 255 / 22%), transparent 70%);
+  --color-screen-glow: rgb(110 190 255 / 45%);
+  /* Payment method marks (plain shapes, not the brands' logos) */
+  --color-mark-bg: #ffffff;
+  --color-mark-ink: #1d2a6b;
+  --color-mark-red: #eb001b;
+  --color-mark-orange: #f79e1b;
+  --shadow-section: 0 24px 40px rgb(0 0 0 / 40%);
+  --gradient-seat-bay: radial-gradient(110% 70% at 50% 0%, rgb(128 92 235 / 30%), transparent 62%), linear-gradient(180deg, #1c1238, #110a22);
+  --shadow-panel: 0 18px 44px rgb(6 0 24 / 55%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  --gradient-footer: linear-gradient(180deg, #1a1030, var(--color-surface) 40%);
+  --color-seat-selected-fill: rgb(63 224 168 / 55%);
+  --color-seat-blocked-fill: rgb(255 255 255 / 5%);
+  --color-seat-blocked: #6f6a80;
+  --color-scrim-border: rgb(255 255 255 / 10%);
+  --gradient-title-scrim: linear-gradient(100deg, rgb(10 4 28 / 62%), rgb(10 4 28 / 28%));
+  --gradient-teal: linear-gradient(135deg, #38e0c8, #20a7d8);
+  --mask-fade-right: linear-gradient(270deg, transparent, #000 38%);
+  --mask-fade-left: linear-gradient(90deg, transparent, #000 38%);
+  --gradient-announcement: linear-gradient(90deg, #2c1f66 0%, #2a3484 50%, #1b6b87 100%);
+  --gradient-screen-cover: radial-gradient(circle at 50% 40%, rgb(33 78 135), rgb(11 28 56));
+  --gradient-gold: linear-gradient(90deg, var(--palette-gold-deep), var(--palette-gold-mid) 35%, var(--palette-gold-warm) 65%, var(--palette-gold));
+  --gradient-panel: linear-gradient(150deg, #173f86 0%, #242f80 48%, #46206f 100%);
+  --gradient-home-panel: linear-gradient(150deg, #1f5fb8 0%, #3641a8 48%, #6a2398 100%);
+  --gradient-panel-warm: linear-gradient(165deg, #1f3f8c 0%, #2c2c82 45%, #471f74 100%);
+  --gradient-home-panel-warm: linear-gradient(165deg, #2a56b0 0%, #3a3a9e 45%, #62249a 100%);
+  --gradient-panel-cool: linear-gradient(150deg, #173f86 0%, #242f80 48%, #46206f 100%);
+  --gradient-caption: linear-gradient(180deg, transparent, rgb(10 8 18 / 94%) 70%);
+  --gradient-hero-shade: linear-gradient(90deg, rgb(12 10 26 / 80%) 0%, rgb(12 10 26 / 40%) 42%, transparent 75%);
+  --gradient-hero-floor: linear-gradient(0deg, rgb(40 24 90 / 85%), transparent 45%);
+  --gradient-hero-text: linear-gradient(90deg, rgb(12 10 26 / 90%) 0%, rgb(12 10 26 / 72%) 45%, rgb(12 10 26 / 22%) 100%);
+  --gradient-banner-shade: linear-gradient(90deg, rgb(14 11 28 / 96%) 0%, rgb(14 11 28 / 86%) 50%, rgb(14 11 28 / 20%) 90%);
+  --gradient-poster: linear-gradient(160deg, var(--palette-violet), var(--palette-ink) 70%);
+  --gradient-card-art: linear-gradient(150deg, #123a75, #0b1538 70%);
+  --gradient-points-blue: linear-gradient(150deg, #2456c8, #1b1f66);
+  --gradient-points-gold: linear-gradient(150deg, #fdb714, #f57a1c);
+  --gradient-header: linear-gradient(100deg, #2e1166 0%, #211a6b 48%, #172f7c 100%);
+  --gradient-poster-hero:
+    radial-gradient(120% 90% at 18% 0%, rgb(86 52 170 / 70%), transparent 60%),
+    linear-gradient(180deg, #1a1040, #120a2c);
+  --gradient-banner-floor: linear-gradient(0deg, rgb(10 6 30 / 72%), transparent 34%);
+  --hero-overlap: 1.25rem;
+  --color-border-panel: rgb(98 132 235 / 65%);
+  --gradient-indigo: linear-gradient(135deg, #3a3fc0 0%, #5b3fd4 50%, #7a3fc8 100%);
+  --gradient-trailer-warm: linear-gradient(135deg, #e8336d 0%, #ff8a3d 100%);
+  --gradient-banner-scrim: linear-gradient(90deg, rgb(10 6 30 / 90%) 0%, rgb(10 6 30 / 62%) 34%, transparent 64%);
+  --gradient-banner-scrim-rtl: linear-gradient(270deg, rgb(10 6 30 / 90%) 0%, rgb(10 6 30 / 62%) 34%, transparent 64%);
+  --mask-fade-sides: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  --gradient-banner-side: linear-gradient(270deg, rgb(10 6 30 / 94%) 30%, rgb(10 6 30 / 62%) 65%, transparent);
+  --gradient-banner-side-rtl: linear-gradient(90deg, rgb(10 6 30 / 94%) 30%, rgb(10 6 30 / 62%) 65%, transparent);
+  --color-glow-ink: rgb(4 2 18 / 60%);
+  --color-glow-white: rgb(255 255 255 / 6%);
+  --color-glow-gold: rgb(234 175 30 / 12%);
+  --color-nav: rgb(255 255 255 / 86%);
+  --color-scrim: rgb(10 6 30 / 55%);
+  --color-dot: rgb(255 255 255 / 40%);
+  --shadow-hero: 0 28px 60px var(--color-glow-ink), 0 0 0 1px var(--color-glow-white) inset, 0 0 48px var(--color-glow-gold);
+  --shadow-header: 0 12px 32px rgb(4 2 18 / 55%);
+
+  /* Atmosphere */
+  --atmosphere-star: rgb(255 255 255 / 85%);
+  --atmosphere-fog-blue: rgb(66 98 235 / 26%);
+  --atmosphere-fog-violet: rgb(155 77 235 / 24%);
+  --atmosphere-fog-magenta: rgb(190 60 190 / 18%);
+  --atmosphere-bubble-blue: rgb(96 140 255 / 42%);
+  --atmosphere-bubble-violet: rgb(178 110 255 / 40%);
+  --atmosphere-bubble-cyan: rgb(80 220 240 / 34%);
+  --atmosphere-trail-blue: #6f8dff;
+  --atmosphere-trail-cyan: #52dcec;
+  --atmosphere-trail-violet: #b57bff;
+
+  /* Glass */
+  --glass-bg: rgb(255 255 255 / 6%);
+  --glass-border: 1px solid var(--color-border);
+  --glass-blur: blur(14px);
+
+  /* Typography */
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Sora', var(--font-body);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-size-hero-display: clamp(2.25rem, 1rem + 3vw, 3.5rem);
+  /* Page and card titles use the same face as the home screen headings. */
+  --font-title: var(--font-display);
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-size-2xs: 0.6875rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+  --font-size-error-code: clamp(4rem, 18vw, 7rem);
+  --font-size-hero: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+  --font-size-hero-title: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 800;
+  --line-height-tight: 1.15;
+  --line-height-body: 1.55;
+  --letter-spacing-wide: 0.06em;
+
+  /* Spacing and layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --container-narrow: 40rem;
+  --container-default: 80rem;
+  --container-wide: 85rem;
+  --container-gutter: clamp(1rem, 4vw, 2rem);
+  --header-height: 4.75rem;
+  --control-height: 2.75rem;
+
+  /* Shape and depth */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-pill: 999px;
+  --shadow-md: 0 14px 40px rgb(5 2 14 / 45%);
+  --shadow-glow: 0 0 0 1px var(--color-border-gold), 0 12px 34px rgb(130 70 220 / 40%);
+  --shadow-gold: 0 3px 10px -4px rgb(208 135 20 / 55%);
+  --shadow-cyan: 0 0 24px rgb(53 208 224 / 22%);
+  --text-shadow-hero: 0 2px 18px rgb(0 0 0 / 55%);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 240ms;
+  --duration-slow: 1.4s;
+  --duration-cinema: 600ms;
+  --duration-drift: 26s;
+  --duration-twinkle: 4.5s;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-header: 100;
+  --z-toast: 300;
+}

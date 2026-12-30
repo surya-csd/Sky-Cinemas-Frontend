@@ -1,0 +1,124 @@
+.row {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-3);
+  /* The padding leaves room for the glow of the selected chip; the negative margin keeps the first chip level with the content above and below. */
+  margin-inline: calc(var(--space-3) * -1);
+}
+
+.tabList {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto var(--space-4);
+  background: var(--color-chip);
+  border-radius: var(--radius-pill);
+}
+
+.tab,
+.chip {
+  flex-shrink: 0;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.chip {
+  background: var(--color-chip);
+  border-color: var(--color-border);
+}
+
+.selected,
+.active {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The VIP tab: gold-tinted glass chip with a glowing crown and a slow light sweep. */
+.special {
+  position: relative;
+  overflow: hidden;
+  color: var(--color-accent);
+  background: var(--gradient-vip-chip);
+  border-color: transparent;
+  box-shadow: var(--shadow-vip);
+  letter-spacing: 0.06em;
+}
+
+.special svg {
+  filter: drop-shadow(0 0 0.25rem var(--color-accent));
+}
+
+.special::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  background: var(--gradient-shine);
+  transform: translateX(-130%);
+  animation: vip-shimmer 5s var(--easing-cinema) infinite;
+  pointer-events: none;
+}
+
+.special.selected {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}
+
+/* Phones: the three tabs share the full width, so the row never scrolls sideways. */
+@media (max-width: 47.99rem) {
+  .tabList {
+    width: 100%;
+    gap: var(--space-1);
+    margin-inline: 0;
+    padding: var(--space-2);
+    overflow: hidden;
+  }
+
+  .tabList .tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: var(--space-1);
+    min-width: 0;
+    padding-inline: var(--space-1);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}
+
+/* No border or ring on the VIP tab: the gold glow carries it, and keyboard focus brightens that glow instead. */
+.special:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-pop), var(--shadow-gold);
+}
+
+/* Slow light sweep across the VIP tab, idle most of the time. */
+@keyframes vip-shimmer {
+  0%,
+  60% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .special::after {
+    animation: none;
+  }
+}

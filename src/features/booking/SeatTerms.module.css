@@ -1,0 +1,111 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.lead {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .important {
+    grid-column: 1 / -1;
+  }
+}
+
+.item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.important {
+  border-color: var(--color-warning);
+}
+
+.icon {
+  display: grid;
+  flex: 0 0 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--color-accent);
+  background: var(--color-chip-deep);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+}
+
+.important .icon {
+  color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+
+.itemTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-md);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.back,
+.agree {
+  display: inline-flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-decoration: none;
+}
+
+.back {
+  color: var(--color-text);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border-gold);
+}
+
+.agree {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}

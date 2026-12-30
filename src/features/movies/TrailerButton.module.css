@@ -1,0 +1,73 @@
+/* The player is taller than the stage and centred in it, so the picture fills the frame and anything YouTube draws on the top or bottom
+   edge is cropped away. Only our own play / pause button is shown. */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--palette-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+
+.video {
+  position: absolute;
+  inset-inline: 0;
+  top: -16%;
+  width: 100%;
+  height: 132%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* A transparent layer over the picture: a click anywhere plays or pauses, and YouTube's own hover controls stay out of reach. */
+.surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  box-shadow: var(--shadow-gold);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--duration-base) var(--easing-standard), transform var(--duration-base) var(--easing-standard);
+}
+
+.surface:hover .toggle,
+.surface:focus-visible .toggle,
+.paused .toggle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.surface:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+.loading {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  inset-inline: 0;
+  z-index: 300;
+  width: max-content;
+  margin-inline: auto;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  background: var(--gradient-modal);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+}

@@ -1,0 +1,179 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.head h2 {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.category {
+  display: flex;
+  flex: 1 1 14rem;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4rem;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform var(--duration-base) var(--easing-standard),
+    border-color var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard);
+}
+
+.category:hover {
+  border-color: var(--color-border-violet);
+  transform: translateY(-2px);
+}
+
+.icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-muted);
+  background: var(--color-tint);
+  border-radius: var(--radius-pill);
+}
+
+.label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.label small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.active {
+  background: var(--gradient-panel-warm);
+  border-color: var(--color-border-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.active .icon {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}
+
+.active .check {
+  color: var(--color-on-primary);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.note {
+  margin: var(--space-3) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* Compact quantity card, identical for standard and VIP bookings. */
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--gradient-modal);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+}
+
+.qtyIcon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+  border-radius: 50%;
+  box-shadow: var(--shadow-gold);
+}
+
+.qtyText {
+  display: flex;
+  flex-direction: column;
+}
+
+.qtyText span {
+  font-family: var(--font-title);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.qtyText small {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-2xs);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--color-chip);
+  border-radius: var(--radius-pill);
+}
+
+.step {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  color: var(--color-accent);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-border-gold);
+  border-radius: 50%;
+  transition: background var(--duration-base) var(--easing-standard), color var(--duration-base) var(--easing-standard);
+}
+
+.step:not(:disabled):hover {
+  color: var(--color-on-primary);
+  background: var(--gradient-gold);
+}
+
+.step:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.count {
+  min-width: 2rem;
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  text-align: center;
+}

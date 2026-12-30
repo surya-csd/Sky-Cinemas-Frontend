@@ -1,0 +1,127 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Scrollbars are hidden everywhere; sideways-scrolling rows show a small ScrollHint cue above them instead. */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+
+a {
+  color: var(--color-accent);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Smoother scrolling: images decode off the main thread and the page keeps its place while content loads. */
+img {
+  image-rendering: auto;
+}
+
+html {
+  overflow-anchor: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* In-page links on the seat screen land below the sticky booking header, not under it. */
+[id^='seat-'] {
+  scroll-margin-top: 8rem;
+}
+
+/* Typography system, following the live website: page and section headings, navigation, buttons, form labels and
+   select boxes are capitalised; descriptions, summaries, messages and legal text keep normal sentence case.
+   This is display styling only: movie titles and API text are never rewritten. */
+h1,
+h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+label,
+select {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+button,
+a[class*='button'] {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

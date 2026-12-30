@@ -1,0 +1,86 @@
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The line between two steps. It fills with colour once the step before it is finished. */
+.step + .step::before {
+  content: '';
+  display: block;
+  width: clamp(0.75rem, 4vw, 2.5rem);
+  height: 2px;
+  margin-inline: var(--space-2);
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
+  transition: background var(--duration-base) var(--easing-standard);
+}
+
+.done + .step::before,
+.done + .current::before {
+  background: linear-gradient(90deg, var(--palette-cyan), var(--palette-lilac));
+}
+
+.dot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-text-muted);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  transition:
+    background var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard),
+    color var(--duration-base) var(--easing-standard);
+}
+
+.done {
+  color: var(--color-text);
+}
+
+.done .dot {
+  color: var(--palette-ink);
+  background: linear-gradient(135deg, var(--palette-cyan), var(--palette-lilac));
+  border-color: transparent;
+}
+
+.current {
+  color: var(--color-text);
+}
+
+.current .dot {
+  color: var(--palette-ink);
+  background: linear-gradient(135deg, var(--palette-lilac), var(--palette-cyan));
+  border-color: transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--palette-lilac) 25%, transparent), 0 0 1.1rem color-mix(in srgb, var(--palette-lilac) 55%, transparent);
+}
+
+/* Phone: just the circles and the current step's name. */
+@media (max-width: 47.99rem) {
+  .step:not(.current) .label {
+    display: none;
+  }
+
+  .step {
+    gap: var(--space-1);
+  }
+}

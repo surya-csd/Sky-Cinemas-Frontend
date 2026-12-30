@@ -1,0 +1,215 @@
+.pop {
+  display: none;
+}
+
+/* Pointer devices only. Touch screens keep the plain card with its visible actions. */
+@media (hover: hover) and (--tablet-up) {
+  .pop {
+    --shift: 0px;
+    position: absolute;
+    inset: 0 -28%;
+    display: flex;
+    flex-direction: column;
+    z-index: 30;
+    overflow: hidden;
+    background: var(--color-pop);
+    border: 1px solid var(--color-pop-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-pop);
+    transform: translateX(var(--shift, 0px));
+    animation: pop-in var(--duration-cinema) var(--easing-cinema);
+    transform-origin: center 30%;
+  }
+
+  /* The card is exactly as tall as the poster it opens over: the artwork takes whatever the details leave. */
+  .art {
+    display: block;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .art > * {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .art img {
+    object-position: center 18%;
+    animation: art-zoom 6s var(--easing-cinema) forwards;
+  }
+
+  .body {
+    flex: none;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-1) 0 var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .play,
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    transition:
+      transform var(--duration-base) var(--easing-standard),
+      background var(--duration-base) var(--easing-standard);
+  }
+
+  .play {
+    padding-inline: var(--space-3);
+    color: var(--color-on-primary);
+    background: var(--gradient-gold);
+  }
+
+  .icon {
+    padding-inline: var(--space-3);
+    color: var(--color-text);
+    background: var(--color-pop-button);
+    border: 0;
+  }
+
+  /* Same indigo as the hero button; Info is the matching translucent violet. */
+  .actions .trailerBtn {
+    min-height: 2.25rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+  }
+
+  .info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.25rem;
+    padding-inline: var(--space-3);
+    color: var(--color-text);
+    text-decoration: none;
+    background: var(--gradient-info);
+    border: 1px solid var(--color-border-violet);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .play:hover,
+  .info:hover,
+  .icon:hover {
+    transform: scale(1.06);
+  }
+
+  .synopsis {
+    display: -webkit-box;
+    margin: var(--space-3) 0 0;
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (hover: hover) and (--tablet-up) {
+  /* Every hover card glows gold and gets one slow light sweep as it opens. */
+  .pop {
+    border-color: var(--color-border-gold);
+    box-shadow: var(--shadow-pop), var(--glow-vip);
+  }
+
+  .vipPop {
+    border-color: var(--color-accent);
+  }
+
+  .pop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--gradient-shine);
+    pointer-events: none;
+    animation: vip-sweep 1.4s var(--easing-cinema) 0.2s both;
+  }
+
+  .vipTag {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0 0 var(--space-1);
+    color: var(--color-accent);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .vipPop .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-vip-vignette);
+    pointer-events: none;
+  }
+
+  .vipPop .art {
+    position: relative;
+  }
+}
+
+@keyframes vip-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--shift, 0px)) scale(0.92) translateY(6px);
+  }
+}
+
+@keyframes art-zoom {
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .art img {
+    animation: none;
+  }
+}

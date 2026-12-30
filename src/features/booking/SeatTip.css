@@ -1,0 +1,100 @@
+.seat-tip {
+  --tip: var(--color-seat);
+  min-width: 9.5rem;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  white-space: nowrap;
+  background: var(--gradient-modal);
+  border: 1px solid var(--tip);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+}
+
+.seat-tip-family {
+  --tip: var(--color-seat-family);
+}
+
+.seat-tip-vip {
+  --tip: var(--color-pillow-vip);
+}
+
+.seat-tip-booked,
+.seat-tip-unavailable {
+  --tip: var(--color-seat-booked-line);
+}
+
+.seat-tip-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.seat-tip-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.seat-tip-line strong {
+  margin-inline-start: auto;
+  padding-inline-start: var(--space-3);
+  color: var(--color-accent);
+}
+
+.seat-tip-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--tip);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--tip);
+}
+
+/* Hovering the screen hides the "SKY CINEMAS" artwork behind a cover and shows one round play button. */
+.screen-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--gradient-screen-cover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--easing-standard);
+}
+
+.screen-play {
+  display: grid;
+  width: 7.5rem;
+  height: 7.5rem;
+  padding-inline-start: 0.35rem;
+  place-items: center;
+  color: var(--color-on-primary);
+  cursor: pointer;
+  background: var(--gradient-gold);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-gold);
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.screen-play:hover {
+  transform: scale(1.08);
+}
+
+/* The tip floats well above the seat, joined by a thin line, so it never covers the seats in front. */
+.seat-tip {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.seat-tip::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  top: 100%;
+  width: 1px;
+  height: 1.5rem;
+  background: var(--tip);
+}

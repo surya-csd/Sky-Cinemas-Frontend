@@ -1,0 +1,126 @@
+.crumbs {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.hero li,
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.blue,
+.gold {
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.blue strong,
+.gold strong {
+  display: block;
+  font-size: var(--font-size-xl);
+}
+
+.blue {
+  background: var(--gradient-points-blue);
+}
+
+.gold {
+  color: var(--color-on-primary);
+  background: var(--gradient-points-gold);
+}
+
+@media (--tablet-up) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (--desktop-up) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+
+.rewards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (--desktop-up) {
+  .rewards {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+
+.hero h2,
+.rewards h2 {
+  font-family: var(--font-title);
+  letter-spacing: 0.02em;
+}
+
+.pair > * {
+  transition: transform var(--duration-base) var(--easing-standard), box-shadow var(--duration-base) var(--easing-standard);
+}
+
+@media (hover: hover) {
+  .pair > *:hover {
+    box-shadow: var(--shadow-pop), var(--shadow-gold);
+    transform: translateY(-4px);
+  }
+}
+
+.hero {
+  box-shadow: var(--shadow-pop);
+}
+
+.recharge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.recharge h2 {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.recharge .actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.recharge .actions > * {
+  width: 100%;
+  min-height: 3rem;
+  justify-content: center;
+}
+
+.hero > *,
+.rewards > * {
+  min-width: 0;
+}

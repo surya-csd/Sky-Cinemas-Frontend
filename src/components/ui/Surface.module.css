@@ -1,0 +1,115 @@
+.card {
+  padding: var(--space-5);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--tone);
+  border-radius: var(--radius-pill);
+  color: var(--tone);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.alert {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--radius-md);
+}
+
+.alert:first-child {
+  margin-top: 0;
+}
+
+.alert:last-child {
+  margin-bottom: 0;
+}
+
+.info {
+  --tone: var(--color-info);
+}
+
+.success {
+  --tone: var(--color-success);
+}
+
+.warning {
+  --tone: var(--color-warning);
+}
+
+.danger {
+  --tone: var(--color-danger);
+}
+
+.panel {
+  padding: clamp(var(--space-4), 3vw, var(--space-6));
+  border: 1px solid var(--color-border-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.violet {
+  background: var(--gradient-panel);
+}
+
+.warm {
+  background: var(--gradient-panel-warm);
+}
+
+.cool {
+  background: var(--gradient-panel-cool);
+}
+
+.edge-gold {
+  border-color: var(--color-border-gold);
+}
+
+.edge-cyan {
+  border-color: var(--color-border-cyan);
+}
+
+.edge-violet {
+  border-color: var(--color-border-violet);
+}
+
+.edge-none {
+  border-color: var(--color-border);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-accent);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.tile {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--tone);
+  background: var(--color-chip);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}

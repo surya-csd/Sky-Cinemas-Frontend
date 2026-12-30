@@ -1,0 +1,22 @@
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+.arrow {
+  color: var(--color-accent);
+  transition: opacity 0.2s ease;
+}
+
+.off {
+  opacity: 0.25;
+}
